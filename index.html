@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Accessible Interactive Photo Gallery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        #image {
+            width: 400px;
+            height: 300px;
+            border: 2px solid #333;
+            margin: 20px auto;
+            background-size: cover;
+            background-position: center;
+            line-height: 300px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        figure {
+            border: 2px solid #ccc;
+            padding: 5px;
+        }
+        figure:focus {
+            outline: 3px solid #007BFF;
+        }
+        img {
+            width: 150px;
+            height: 100px;
+        }
+    </style>
+    <script>
+        function upDate(previewPic) {
+            console.log("Image focused or hovered");
+            let imageDiv = document.getElementById("image");
+            imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+            imageDiv.innerHTML = previewPic.alt;
+        }
+
+        function unDo() {
+            console.log("Image blurred or mouse left");
+            let imageDiv = document.getElementById("image");
+            imageDiv.style.backgroundImage = "";
+            imageDiv.innerHTML = "Hover or focus on an image below";
+        }
+
+        function addTabIndex() {
+            console.log("Adding tabindex attributes");
+            let figures = document.querySelectorAll("figure");
+            for (let i = 0; i < figures.length; i++) {
+                figures[i].setAttribute("tabindex", "0");
+            }
+        }
+    </script>
+</head>
+<body onload="addTabIndex()">
+
+<h1>My Accessible Interactive Photo Gallery</h1>
+
+<div id="image">
+    Hover or focus on an image below
+</div>
+
+<div class="gallery">
+    <figure onmouseover="upDate(this.querySelector('img'))" onmouseleave="unDo()" onfocus="upDate(this.querySelector('img'))" onblur="unDo()">
+        <img src="https://picsum.photos/id/1015/400/300" alt="Mountain landscape with blue sky">
+        <figcaption>Mountain</figcaption>
+    </figure>
+
+    <figure onmouseover="upDate(this.querySelector('img'))" onmouseleave="unDo()" onfocus="upDate(this.querySelector('img'))" onblur="unDo()">
+        <img src="https://picsum.photos/id/1025/400/300" alt="Dog standing on grass">
+        <figcaption>Dog</figcaption>
+    </figure>
+
+    <figure onmouseover="upDate(this.querySelector('img'))" onmouseleave="unDo()" onfocus="upDate(this.querySelector('img'))" onblur="unDo()">
+        <img src="https://picsum.photos/id/1043/400/300" alt="Ocean waves during sunset">
+        <figcaption>Ocean</figcaption>
+    </figure>
+
+    <figure onmouseover="upDate(this.querySelector('img'))" onmouseleave="unDo()" onfocus="upDate(this.querySelector('img'))" onblur="unDo()">
+        <img src="https://picsum.photos/id/1059/400/300" alt="Forest path surrounded by trees">
+        <figcaption>Forest</figcaption>
+    </figure>
+
+    <figure onmouseover="upDate(this.querySelector('img'))" onmouseleave="unDo()" onfocus="upDate(this.querySelector('img'))" onblur="unDo()">
+        <img src="https://picsum.photos/id/1069/400/300" alt="City skyline at night">
+        <figcaption>City</figcaption>
+    </figure>
+
+    <figure onmouseover="upDate(this.querySelector('img'))" onmouseleave="unDo()" onfocus="upDate(this.querySelector('img'))" onblur="unDo()">
+        <img src="https://picsum.photos/id/1074/400/300" alt="Desert road with mountains">
+        <figcaption>Desert</figcaption>
+    </figure>
+</div>
+
+</body>
+</html>
